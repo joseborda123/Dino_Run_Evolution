@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dino Run Evolution</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="800" height="320" tabindex="0"
+    aria-label="Dino Run Evolution. Flecha arriba o espacio: saltar. Flecha abajo: agacharse. A y Shift: habilidades."></canvas>
+  <!-- Botones táctiles: solo se muestran en móviles durante la partida -->
+  <div id="touch">
+    <button id="btnShift" class="tbtn" type="button" hidden aria-label="Habilidad secundaria (Shift)">&#9201;<small>SHIFT</small></button>
+    <button id="btnA" class="tbtn" type="button" hidden aria-label="Habilidad especial (A)">A</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

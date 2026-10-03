@@ -1,0 +1,19 @@
+/* Dino Run Evolution — estilos */
+html, body { margin:0; height:100%; background:#0d0d14; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+
+/* Escenario: mantiene la proporción 800x320 y ocupa el máximo posible de la ventana */
+#stage { position:relative; width:min(100vw, calc(100vh * 2.5)); aspect-ratio:800/320; }
+
+canvas { display:block; width:100%; height:100%; image-rendering:pixelated; border:4px solid #2a2a3c;
+  border-radius:6px; box-sizing:border-box; touch-action:none; outline:none; }
+
+/* Botones táctiles (esquina inferior derecha, fuera de la zona de salto/agacharse principal) */
+#touch { position:absolute; right:3%; bottom:8%; display:flex; gap:14px; pointer-events:none; }
+.tbtn { pointer-events:auto; width:clamp(52px, 10vw, 80px); aspect-ratio:1; padding:0; line-height:1; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-radius:50%; border:3px solid rgba(255,255,255,.7); background:rgba(10,10,30,.55); color:#fff;
+  font:bold clamp(20px, 4vw, 30px) "Courier New", monospace; touch-action:none; }
+.tbtn small { font-size:10px; }
+.tbtn:active { background:rgba(255,255,255,.35); }
+[hidden] { display:none !important; }
