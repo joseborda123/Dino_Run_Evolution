@@ -1,9 +1,9 @@
 /* Dino Run Evolution — estilos */
-html, body { margin:0; height:100%; background:#0d0d14; display:flex; align-items:center; justify-content:center;
+html, body { margin:0; width:100%; height:100%; height:100dvh; background:#0d0d14; display:flex; align-items:center; justify-content:center;
   overflow:hidden; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
 
 /* Escenario: mantiene la proporción 800x320 y ocupa el máximo posible de la ventana */
-#stage { position:relative; width:min(100vw, calc(100vh * 2.5)); aspect-ratio:800/320; }
+#stage { position:relative; width:min(100vw, calc(100dvh * 2.5)); aspect-ratio:800/320; }
 
 canvas { display:block; width:100%; height:100%; image-rendering:pixelated; border:4px solid #2a2a3c;
   border-radius:6px; box-sizing:border-box; touch-action:none; outline:none; }
@@ -17,3 +17,18 @@ canvas { display:block; width:100%; height:100%; image-rendering:pixelated; bord
 .tbtn small { font-size:10px; }
 .tbtn:active { background:rgba(255,255,255,.35); }
 [hidden] { display:none !important; }
+
+/* En móviles, la partida se adapta al espacio disponible en horizontal. */
+@media (orientation: landscape) and (max-width: 900px) {
+  #stage { width:min(100vw, calc(100dvh * 2.5)); }
+  #touch { right:max(3%, env(safe-area-inset-right)); bottom:max(5%, env(safe-area-inset-bottom)); gap:clamp(8px, 2vw, 14px); }
+  .tbtn { width:clamp(44px, 9vh, 68px); font-size:clamp(18px, 4vh, 26px); }
+}
+
+/* CSS no puede girar el dispositivo: en vertical se indica al usuario que lo rote. */
+@media (orientation: portrait) and (max-width: 900px) {
+  #stage { visibility:hidden; }
+  body::before { content:"Gira tu celular para jugar en horizontal"; position:fixed; inset:0; z-index:10;
+    display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box;
+    color:#fff; background:#0d0d14; font: bold 20px "Courier New", monospace; text-align:center; }
+}
