@@ -114,6 +114,7 @@ const CARDS = CHARS.map((c, i) => { const r = i < 4 ? 0 : 1, n = r ? CHARS.lengt
   return { x:(W - (n*182 + (n-1)*10))/2 + col*192, y:50 + r*124, w:182, h:116 }; }); // áreas clicables (rejilla 4+3)
 
 /* ---------- VARIABLES GLOBALES ---------- */
+
 let state = STATE.MENU_INICIO, sel = 0;
 let hi = store.get('hi', 0), totalCoins = store.get('coins', 0);
 let tick = 0, scroll = 0, overT = 0, newRec = false, g;
@@ -208,7 +209,7 @@ function spawn(){
   const laser  = () => ({ t:'laser', x, y:GROUND-(Math.random()<.5 ? 16 : 38), w:64, h:6, vx:6 });
   const pools = [ [cactus,cactus,cactus,ptero],
                   [cactus,ptero,stal,stal,lava,lava],
-                  [cactus,drone,drone,laser,laser,laser] ];
+                  [cactus,cactus,ptero,ptero] ];
   const sj = CHARS[sel].sj;   // el Espinosaurio juega con obstáculos sobre charcos de agua y lagunas
   const wetC = () => Object.assign(cactus(), { wet:true }), wetL = () => Object.assign(lava(), { wet:true });
   const extra = [[wetC,wetC,wetC], [wetC,wetL,wetL], [wetC,wetC]];          // desierto, caverna, ciudad
